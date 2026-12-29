@@ -1,8 +1,54 @@
-# MVSS-Net
+# Blind Spot | MVSS-Net
+
+Two foxes stand beside the water. Part of the photograph has been altered. Where would you look first?
+
+![Blind Spot manga cover with a photographer looking through a camera](showcase/screenshots/cover-final.jpg)
+
+**Blind Spot** is an interactive manga about image manipulation detection. This fork adds a [browser experience](showcase/) to [dong03/MVSS-Net](https://github.com/dong03/MVSS-Net), the research code by Xinru Chen, Chengbo Dong, Jiaqi Ji, Juan Cao and Xirong Li. The model, inference code and evaluation pipeline are unchanged.
+
+[Run the frontend](#run-the-frontend) · [Original notebook](demo.ipynb) · [Benchmarks](#trained-models) · [ICCV paper](https://arxiv.org/abs/2104.06832)
+
+## Run the frontend
+
+From the repository root, start a local server with Python 3.
+
+```sh
+python -m http.server 8793 --bind 127.0.0.1 --directory showcase
+```
+
+Open [Blind Spot in your browser](http://127.0.0.1:8793/). Scroll to focus the camera or select **Begin investigation** to play the opening. The frontend includes its fonts, artwork and animation libraries. It requires no GPU, checkpoint or package installation.
+
+## Inside the investigation
+
+![Three opening panels showing the camera, the foxes and the water](showcase/screenshots/panels.jpg)
+
+### 01 · Evidence
+
+Move the 2× lens over a detail and click to pin it. Switch between **Detail**, **Prediction** and **Annotation** to compare the same pixels. With keyboard focus on the photograph, use the arrow keys to move, Enter to pin and Escape to release. The courtyard photograph is an authentic control with no supplied annotation.
+
+![Inspection lens and image comparison controls](showcase/screenshots/optic.jpg)
+
+### 02 · Method
+
+Follow the illustrated eyes as they separate into the edge and noise branches, then merge into a single prediction. Select **View input** to return to the photograph. The eyes illustrate the architecture. The photographs, prediction maps and reference mask come directly from the [demo notebook](demo.ipynb).
+
+![Manga panels representing the edge and noise branches](showcase/screenshots/fusion.jpg)
+
+### 03 · Results
+
+Switch the training dataset and compare MVSS-Net with FCN across four test sets using image-level AUC or F1. The charts reproduce the published values below. The browser displays saved outputs and does not run inference on new images.
+
+![Interactive comparison of reported image-level scores](showcase/screenshots/result.jpg)
+
+See the [frontend notes](showcase/README.md) for asset sources, credits and reduced-motion controls.
+
+---
+
+## Original MVSS-Net research
 
 **Code and models for ICCV 2021 paper: *Image Manipulation Detection by Multi-View Multi-Scale Supervision***
 
-![Image text](https://raw.githubusercontent.com/dong03/picture/main/framework.jpg)
+![MVSS-Net architecture](https://raw.githubusercontent.com/dong03/picture/main/framework.jpg)
 ### Update
 - ***22.06.02***, MVSS-Net++ is accepted by ***T-PAMI***, check the [paper](https://ieeexplore.ieee.org/document/9789576/).
 
@@ -23,7 +69,7 @@ We now have an improved version of MVSS-Net, denoted as MVSS-Net++. Check [here]
 
 ### Requirements
 + Install [nvidia-apex](https://github.com/NVIDIA/apex) and move it to current directory.
-+ pip install [requirements.txt](requirements.tx)
++ Install the [Python dependencies](requirements.txt) with `pip install -r requirements.txt`.
 
 
 
