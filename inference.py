@@ -4,7 +4,6 @@ import numpy as np
 from common.utils import Progbar, read_annotations
 import torch.backends.cudnn as cudnn
 from models.mvssnet import get_mvss
-from models.resfcn import ResFCN
 import torch.utils.data
 from common.tools import inference_single
 import cv2
@@ -40,19 +39,8 @@ if __name__ == '__main__':
 
     # load model
     model_path = opt.model_path
-    if "mvssnet" in model_path:
-        model = get_mvss(backbone='resnet50',
-                         pretrained_base=True,
-                         nclass=1,
-                         sobel=True,
-                         constrain=True,
-                         n_input=3,
-                         )
-    elif "fcn" in model_path:
-        model = ResFCN()
-    else:
-        print("model not found ", model_path)
-        sys.exit()
+    model = get_mvss(backbone='resnet50', pretrained_base=True, nclass=1,
+                     sobel=True, constrain=True, n_input=3)
 
     if os.path.exists(model_path):
         checkpoint = torch.load(model_path, map_location='cpu')
