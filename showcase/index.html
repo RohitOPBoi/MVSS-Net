@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5ebd3">
+  <title>Blind Spot — An MVSS-Net investigation</title>
+  <meta name="description" content="Look for the edit. Compare your eye with MVSS-Net in an interactive manga about image forensics.">
+  <link rel="icon" href="assets/eye.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/anton.woff2">
+  <link rel="stylesheet" href="src/main.css">
+  <link rel="stylesheet" href="src/optic.css">
+  <link rel="stylesheet" href="src/fusion.css">
+  <link rel="stylesheet" href="src/results.css">
+  <script defer src="assets/gsap.min.js"></script>
+  <script defer src="assets/ScrollTrigger.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+<a href="#evidence" class="skip">Skip to the evidence</a>
+<header class="mast">
+  <a class="logo" href="#cover"><img alt="" src="assets/eye.svg" width="49" height="36">MVSS-NET LITE</a>
+  <nav aria-label="Chapters">
+    <a href="#evidence"><small>01</small> Evidence</a>
+    <a href="#method"><small>02</small> Method</a>
+    <a href="#results"><small>03</small> Results</a>
+  </nav>
+  <a class="repo" target="_blank" rel="noopener" href="https://github.com/RohitOPBoi/MVSS-Net" aria-label="MVSS-Net on GitHub"><span>GitHub</span><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+  <div class="read-line"></div>
+</header>
+<main>
+  <section id="cover">
+    <div class="splash">
+      <div class="poster">
+        <div class="photo-art">
+          <img src="assets/cover.png" alt="A manga photographer raises her camera to her eye" fetchpriority="high">
+          <button class="focus" aria-label="Focus the camera and begin"><span></span></button>
+        </div>
+        <div class="cover-copy">
+          <div class="serial"><i></i> Image forensics <span> / </span> Vol. 01</div>
+          <h1 aria-label="Blind Spot"><span>Blind</span><span>Spot</span><b lang="ja">盲点</b></h1>
+          <p>Someone altered the photograph.<br>Can you find the edit before the model does?</p>
+          <a class="start" href="#evidence">Begin investigation <svg width="27" height="24" viewBox="0 0 27 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 12h25m-9-9 9 9-9 9"/></svg></a>
+        </div>
+        <div class="ink-dots"></div>
+      </div>
+      <div class="shutter" aria-hidden="true"><div></div><div></div><b>Click!</b></div>
+      <div class="strip">
+        <div class="strip-one"><div></div></div>
+        <div class="strip-two"><div></div></div>
+        <div class="strip-three"><div></div></div>
+        <p class="beat-one">Two foxes.</p>
+        <p class="beat-two">Look again.</p>
+        <p class="beat-three">Below the surface.</p>
+      </div>
+      <div class="footline">
+        <button class="scroll-cue"><span>↓</span> Scroll to focus</button>
+        <div class="ticks"></div><span class="exposure">Frame <b>001</b> / 024</span>
+      </div>
+    </div>
+  </section>
+  <section id="evidence" aria-label="Evidence"></section>
+  <section id="method" aria-label="Method"></section>
+  <section id="results" aria-label="Results"></section>
+</main>
+<noscript>Enable JavaScript to inspect the saved evidence. <a href="https://github.com/dong03/MVSS-Net/blob/master/demo.ipynb">Open the original notebook.</a></noscript>
+</body>
+</html>

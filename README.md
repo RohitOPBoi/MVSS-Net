@@ -1,16 +1,30 @@
-<div align="center">
-  <img src="./docs/papers_and_reports/banner.svg" alt="MVSS-Net Lite Banner" width="100%">
+# MVSS-Net Lite | DocForge
 
-  <br>
+Document forgery detection, localization and forensic reporting. [Harshil Srivastav](https://github.com/harshil-sri), [Mrigank Rana](https://github.com/mrigank-rana) and [Rohit](https://github.com/RohitOPBoi) built this project during a CDAC research internship. Harshil led model development and evaluation, Mrigank built the data pipeline, and Rohit worked on the backend and added the Blind Spot interface here.
 
-  ![Status](https://img.shields.io/badge/status-active--development-58a6ff?style=flat-square)
-  ![Model](https://img.shields.io/badge/backbone-ResNet--34-a371f7?style=flat-square)
-  ![Task](https://img.shields.io/badge/task-Forgery_Detection-3fb950?style=flat-square)
-  ![Feature](https://img.shields.io/badge/feature-Self_Attention-8b949e?style=flat-square)
+[Original team repository](https://github.com/harshil-sri/mvss-net-lite/tree/e2681597bcef77f2c452976ffc40d82ec9da9395) · [Research notes and evidence ledger](docs/research_paper_notes.md) · [Experiment reports](src/reports/) · [Review history](docs/team-reviews.md)
 
-</div>
+## Blind Spot
 
-<br>
+![Blind Spot cover](showcase/screenshots/cover-final.jpg)
+
+Run the interactive introduction from the repository root with `python -m http.server 8793 --bind 127.0.0.1 --directory showcase`. Open [Blind Spot](http://127.0.0.1:8793/) and scroll through the camera lens. To analyze your own documents, use the [DocForge backend](src/backend/README.md).
+
+![Camera and reflection panels](showcase/screenshots/panels.jpg)
+
+Pin the lens and compare the saved prediction with its annotation. The photographs demonstrate the [original MVSS-Net notebook](https://github.com/dong03/MVSS-Net/blob/master/demo.ipynb). They are separate from the Lite document experiments.
+
+![Evidence inspection](showcase/screenshots/optic.jpg)
+
+The illustrated branches introduce image structure and noise. Lite combines them using attention. The final charts compare four scoring methods on CASIAv2 and RTM using the [team's three-seed detection-head report](src/reports/aggregate_multiseed.json).
+
+![Method chapter](showcase/screenshots/fusion.jpg)
+
+![Lite experiment results](showcase/screenshots/result.jpg)
+
+## Research lineage
+
+The team adapted [MVSS-Net](https://github.com/dong03/MVSS-Net) by Xinru Chen, Chengbo Dong, Jiaqi Ji, Juan Cao and Xirong Li, [ICCV 2021](https://arxiv.org/abs/2104.06832). The sections below describe the team's Lite implementation.
 
 ## Overview
 
